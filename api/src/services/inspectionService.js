@@ -1,6 +1,9 @@
 export function createInspectionService({ store, config, bps, ensureWalletAccount, getAccountBalance, postLedger, certificationPaid, notify }) {
   function certificationPaymentFor(item, user, company) {
-    const total = store.inspectionCompany.certificationPrice + bps(store.inspectionCompany.certificationPrice, config.inspectionMarginBps);
+    // Charge the configured certification fee before the admin routes the job.
+    // Partner selection must not be required for the owner to submit a request.
+    const certificationPrice = config.certificationPricePiasters;
+    const total = certificationPrice + bps(certificationPrice, config.inspectionMarginBps);
     ensureWalletAccount(company.id);
     const balance = getAccountBalance(`WALLET:${company.id}`);
     if (balance < total) {
@@ -24,18 +27,17 @@ export function createInspectionService({ store, config, bps, ensureWalletAccoun
   }
 
   function recordCertificationJob(item, payment) {
-    const inspectionCompany = store.inspectionCompany;
     const job = {
       id: store.createId('job'),
       type: 'certification',
       equipmentId: item.id,
       status: 'pending_acceptance',
-      inspectionCompanyId: inspectionCompany.id,
-      basePrice: inspectionCompany.certificationPrice,
+      inspectionCompanyId: null,
+      basePrice: config.certificationPricePiasters,
       customerTotal: payment.amount,
       createdAt: Date.now() + store.offsetMs,
-      acceptDueAt: Date.now() + store.offsetMs + config.inspectionAcceptanceMs,
-      reportDueAt: Date.now() + store.offsetMs + config.returnInspectionDeadlineMs
+      acceptDueAt: null,
+      reportDueAt: null
     };
     if (item.unitStatus === 'needs_recertification') item.unitStatus = 'recertification_pending';
     store.jobs.unshift(job);
@@ -44,7 +46,7 @@ export function createInspectionService({ store, config, bps, ensureWalletAccoun
       companyId: payment.payerCompanyId,
       paymentId: payment.id
     });
-    notify(store.users.find(user => user.role === 'inspection_admin' && user.inspectionCompanyId === job.inspectionCompanyId)?.id, `New certification inspection: ${item.name}`);
+    for (const admin of store.users.filter(user => user.role === 'admin')) notify(admin.id, `Certification inspection waiting for company assignment: ${item.name}`);
     return job;
   }
 

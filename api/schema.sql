@@ -70,7 +70,7 @@ CREATE TABLE IF NOT EXISTS statements (
 CREATE TABLE IF NOT EXISTS inspection_jobs (
   id TEXT PRIMARY KEY, type TEXT NOT NULL CHECK (type IN ('certification','return')),
   equipment_id TEXT NOT NULL REFERENCES equipment(id), rental_id TEXT REFERENCES rentals(id),
-  inspection_company_id TEXT NOT NULL REFERENCES inspection_companies(id), inspector_id TEXT REFERENCES users(id),
+  inspection_company_id TEXT REFERENCES inspection_companies(id), inspector_id TEXT REFERENCES users(id),
   status TEXT NOT NULL CHECK (status IN ('pending_acceptance','assigned','in_progress','submitted','approved','rework_requested','cancelled','could_not_be_performed')),
   scheduled_date DATE, accept_due_at TIMESTAMPTZ, report_due_at TIMESTAMPTZ, base_price BIGINT NOT NULL,
   margin BIGINT NOT NULL, customer_total BIGINT NOT NULL, result TEXT, meter_reading BIGINT, notes TEXT,
@@ -78,6 +78,7 @@ CREATE TABLE IF NOT EXISTS inspection_jobs (
   statement_id TEXT REFERENCES statements(id), penalty_amount BIGINT NOT NULL DEFAULT 0,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE inspection_jobs ALTER COLUMN inspection_company_id DROP NOT NULL;
 DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='equipment_last_baseline_job_fk') THEN
     ALTER TABLE equipment ADD CONSTRAINT equipment_last_baseline_job_fk FOREIGN KEY (last_baseline_job_id) REFERENCES inspection_jobs(id) DEFERRABLE INITIALLY DEFERRED;

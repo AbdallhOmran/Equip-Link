@@ -16,7 +16,7 @@ export function adminPermissionForPath(path) {
   path = String(path || '').replace(/^\/api(?=\/)/, '');
   if (path === '/admin/overview') return 'dashboard';
   if (path === '/companies' || path.startsWith('/companies/')) return 'companies';
-  if (path.startsWith('/admin/inspection-companies') || path.startsWith('/admin/jobs')) return 'inspections';
+  if (path.startsWith('/admin/inspection-companies') || path.startsWith('/admin/inspection-jobs') || path.startsWith('/admin/jobs') || path.startsWith('/inspection/jobs')) return 'inspections';
   if (path.startsWith('/admin/rentals/') && path.endsWith('/recalculate-settlement')) return 'claims';
   if (path.startsWith('/admin/rentals/') && (path.endsWith('/refund') || path.endsWith('/payout'))) return 'finance';
   if (path.startsWith('/admin/rentals')) return 'rentals';

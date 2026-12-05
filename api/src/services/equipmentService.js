@@ -8,6 +8,9 @@ export function equipmentInspection(item) {
   return {
     id: job.id,
     status: job.status,
+    reservedAmount: job.customerTotal || 0,
+    scheduledDate: job.scheduledDate || null,
+    scheduledTime: job.scheduledTime || null,
     result: job.result || null,
     inspectedAt: job.approvedAt || job.submittedAt || job.scheduledDate || job.createdAt,
     inspectorName: store.users.find(user => user.id === job.inspectorId)?.name || null,
