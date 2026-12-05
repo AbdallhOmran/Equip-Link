@@ -4,7 +4,7 @@ import { Empty } from '../components/EmptyState.jsx';
 import { Status } from '../components/StatusBadge.jsx';
 import { deadlineLabel } from './RentalPages.jsx';
 
-export function InspectionPage({data,api,run,user}){
+export function InspectionPage({data,api,run,user,page}){
   const [form,setForm]=useState({meterReading:'',notes:'',classification:'none',finding:'',estimatedCost:''});
   const [itemResults,setItemResults]=useState({});
   const [photoFiles,setPhotoFiles]=useState([]);
@@ -12,9 +12,10 @@ export function InspectionPage({data,api,run,user}){
   const [atFault,setAtFault]=useState('nobody');
   const [reassigning,setReassigning]=useState(null);
   const allJobs=Array.isArray(data.jobs)?data.jobs:[];
+  const isInbox=user.role==='inspection_admin'&&page==='Inbox';
   const jobs=user.role==='inspector'
     ?allJobs.filter(job=>['assigned','in_progress','rework_requested'].includes(job.status))
-    :allJobs;
+    :isInbox?allJobs.filter(job=>job.status==='pending_acceptance'):allJobs;
   const demoNow=data.demoNow||Date.now();
   const checklist=data.checklist||['Engine and hydraulics','Structure and frame','Tires or tracks','Controls and instruments','Safety devices','Fluids and leaks','Electrical system','Cleanliness'];
   const inspectors=data.inspectors||[];
@@ -31,8 +32,8 @@ export function InspectionPage({data,api,run,user}){
     },'Inspection report submitted for review.');
   }
   return <>
-    <div className="pageIntro"><p>Inspection jobs move from an independent assignment to a reviewed report.</p><span className="countPill">{jobs.length} jobs</span></div>
-    {jobs.length===0?<Empty title={user.role==='inspector'?'No assigned inspections':'No inspection jobs'} body={user.role==='inspector'?'New inspections assigned to you will appear here.':'New certification and return inspection requests appear here.'} action="Refresh"/>:<div className="listStack">{jobs.map(job=><article className="rentalCard" key={job.id}>
+    <div className="pageIntro"><p>{isInbox?'New inspection requests assigned to your company. Assign an inspector and an appointment.':'Inspection jobs move from an independent assignment to a reviewed report.'}</p><span className="countPill">{jobs.length} jobs</span></div>
+    {jobs.length===0?<Empty title={isInbox?'No incoming inspection jobs':user.role==='inspector'?'No assigned inspections':'No inspection jobs'} body={isInbox?'New jobs assigned by the platform administrator will appear here.':user.role==='inspector'?'New inspections assigned to you will appear here.':'All certification and return inspection jobs appear here.'} action="Refresh"/>:<div className="listStack">{jobs.map(job=><article className="rentalCard" key={job.id}>
       <div className="rentalHead static"><div><span className="eyebrow">{job.type} inspection · {job.status.replaceAll('_',' ')}</span><h3>{job.equipment?.name||job.id}</h3><small>Independent inspection · {job.scheduledDate||'Schedule needed'}{job.lateAcceptance||job.lateReport?' · Late':deadlineLabel(job,demoNow)}</small></div><Status status={job.status}/></div>
       {job.cannotPerformReason&&<div className="cannotPerformNote"><b>Inspection could not be completed</b><p>{job.cannotPerformReason}</p><span>Recorded responsibility: {job.atFault==='owner'?'Equipment owner':job.atFault==='renter'?'Renter':'No one'}</span></div>}
       {job.result&&['submitted','approved','rework_requested'].includes(job.status)&&<section className="inspectionReport"><div className="reportHeading"><div><span className="eyebrow">SAVED INSPECTION REPORT</span><h3>{job.result.replaceAll('_',' ')}</h3></div><span>{job.inspectionCompanyName||'Inspection company'}{job.inspectorName?` · ${job.inspectorName}`:''}</span></div><div className="reportFacts"><span>Meter reading <b>{job.meterReading??'Not recorded'}</b></span><span>Submitted <b>{job.submittedAt?new Date(job.submittedAt).toLocaleString():'—'}</b></span></div><div className="reportChecklist">{job.items?.map(item=><span key={item.key}>{item.key}<b className={item.result==='fail'?'findingFail':''}>{item.result?.toUpperCase()}</b></span>)}</div><div className="reportFindings"><b>Findings</b>{job.findings?.length?job.findings.map((finding,index)=><p key={`${finding.classification}-${index}`}>{finding.classification?.replaceAll('_',' ')} · {finding.description}{finding.estimatedCost>0?` · ${amount(finding.estimatedCost)}`:''}</p>):<p>No findings recorded.</p>}</div><div className="reportFindings"><b>Inspector notes</b><p>{job.notes||'No notes.'}</p></div>{job.photos?.length>0&&<><b>Inspection photos</b><div className="photoGallery">{job.photos.map(photo=><a href={photo.url} target="_blank" rel="noreferrer" key={photo.url}><img src={photo.url} alt={photo.angle}/><small>{photo.angle}</small></a>)}</div></>}</section>}

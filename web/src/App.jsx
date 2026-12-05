@@ -71,7 +71,7 @@ export default function App(){
       {page==='My equipment'&&<EquipmentPage data={data} api={api} run={run} platform={platform} user={user} language={language} onBrowseMarketplace={()=>{setMode('renting');setPage('Marketplace');}} onDetails={item=>openEquipment(item,'My equipment')}/>}
       {page==='Equipment details'&&<EquipmentDetails item={data.equipment?.id===selectedEquipment?.id?data.equipment:selectedEquipment} rentals={data.rentals||[]} onBack={()=>setPage(equipmentOrigin)} onViewRequest={()=>setPage('Requests')} api={api} run={run} user={user} platform={platform} language={language}/>}
       {(page==='Requests'||page==='Rentals'||page==='Workspace')&&<RentalsPage data={data} api={api} run={run} user={user} platform={platform} language={language}/>}
-      {['Inbox','Inspections','My tasks'].includes(page)&&<InspectionPage data={data} api={api} run={run} user={user}/>}
+      {['Inbox','Inspections','My tasks'].includes(page)&&<InspectionPage data={data} api={api} run={run} user={user} page={page}/>}
       {page==='Companies'&&<CompaniesPage data={data} api={api} run={run}/>}
       {page==='Admin accounts'&&user.isRootAdmin&&<AdminAccountsPage data={data} api={api} run={run}/>}
       {page==='Inspection companies'&&<InspectionCompaniesPage data={data} api={api} run={run}/>}
