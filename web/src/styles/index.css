@@ -1,5 +1,11 @@
 @import "./base.css";
 @import "./rental-agreement.css";
 @import "./workspace.css";
+@import "./features/authentication.css";
+@import "./features/equipment.css";
+@import "./features/rentals.css";
+@import "./features/inspections.css";
+@import "./features/administration.css";
+@import "./responsive.css";
 @import "./wallet.css";
 @import "./checkout.css";

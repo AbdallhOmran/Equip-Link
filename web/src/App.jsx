@@ -4,16 +4,39 @@ import { translatePage } from './i18n.js';
 import { usePersistentState } from './hooks/usePersistentState.js';
 import { HelpPage } from './components/HelpPage.jsx';
 import { Status } from './components/StatusBadge.jsx';
-import { amount, rentalUnitDays, listedUnitRate, rentalUnitLabel, rentalUnitCount, dayString, dateInputString, addInputDays, displayDate, adminLanding, roleName, icon } from './lib/helpers.js';
+import { amount, rentalUnitDays, listedUnitRate, rentalUnitLabel, rentalUnitCount, dayString, dateInputString, addInputDays, displayDate, adminLanding, roleName } from './lib/helpers.js';
 import { MockCheckout } from './pages/CheckoutPage.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { Marketplace } from './pages/MarketplacePage.jsx';
-import { rentalStatusText, rentalEventText, rentalActionSuccess, rentalActionError, BookingDialog, DatePickerField, EquipmentDetails, EquipmentPage, EquipmentPricingForm, SettlementSummary, RentalsPage, RentalDetail, RentalAgreement, MoneyBar, deadlineLabel } from './pages/RentalPages.jsx';
+import { rentalStatusText } from './pages/rentalStatusText.js';
+import { rentalEventText } from './pages/rentalEventText.js';
+import { rentalActionSuccess } from './pages/rentalActionSuccess.js';
+import { rentalActionError } from './pages/rentalActionError.js';
+import { BookingDialog } from './pages/BookingDialog.jsx';
+import { DatePickerField } from './pages/DatePickerField.jsx';
+import { EquipmentDetails } from './pages/EquipmentDetails.jsx';
+import { EquipmentPage } from './pages/EquipmentPage.jsx';
+import { EquipmentPricingForm } from './pages/EquipmentPricingForm.jsx';
+import { SettlementSummary } from './pages/SettlementSummary.jsx';
+import { RentalsPage } from './pages/RentalsPage.jsx';
+import { RentalDetail } from './pages/RentalDetail.jsx';
+import { RentalAgreement } from './pages/RentalAgreement.jsx';
+import { MoneyBar } from './pages/MoneyBar.jsx';
+import { deadlineLabel } from './pages/deadlineLabel.js';
 import { InspectionPage } from './pages/InspectionPage.jsx';
-import { CompaniesPage, AdminAccountsPage, InspectionCompaniesPage, InspectorsPage } from './pages/CompanyAdminPages.jsx';
+import { CompaniesPage } from './pages/CompaniesPage.jsx';
+import { AdminAccountsPage } from './pages/AdminAccountsPage.jsx';
+import { InspectionCompaniesPage } from './pages/InspectionCompaniesPage.jsx';
+import { InspectorsPage } from './pages/InspectorsPage.jsx';
 import { WalletPage } from './pages/WalletPage.jsx';
-import { StatementsPage, OverviewPage, Notifications, LedgerPage } from './pages/FinancePages.jsx';
+import { StatementsPage } from './pages/StatementsPage.jsx';
+import { OverviewPage } from './pages/OverviewPage.jsx';
+import { Notifications } from './pages/Notifications.jsx';
+import { LedgerPage } from './pages/LedgerPage.jsx';
 import { LoginScreen } from './pages/LoginPage.jsx';
+import { WorkspaceSidebar } from './components/WorkspaceSidebar.jsx';
+import { WorkspaceHeader } from './components/WorkspaceHeader.jsx';
+import { Button } from './components/Button.jsx';
 
 const apiBaseUrl=String(import.meta.env.VITE_API_URL||'').replace(/\/$/,'');
 const apiUrl=(path)=>`${apiBaseUrl}/api${path}`;
@@ -62,10 +85,10 @@ export default function App(){
   if(!user)return <LoginScreen onLogin={login} onRegister={registerCompany} onForgot={forgotPassword} onResendVerification={resendVerification} onReset={resetPassword} busy={busy} error={error} notice={authNotice} devAuthUrl={devAuthUrl} initialResetToken={initialResetToken} language={language} setLanguage={setLanguage} theme={theme} setTheme={setTheme}/>;
   if(mockPaymentId)return <MockCheckout paymentId={mockPaymentId} api={api} language={language} onClose={leaveMockCheckout} onComplete={finishMockCheckout}/>;
   const isCompany=user.role==='company';const adminCan=(permission)=>user.isRootAdmin||(user.adminPermissions||[]).includes(permission);const adminNav=user.role==='admin'?[...(adminCan('dashboard')?['Overview']:[]),...(adminCan('companies')?['Companies']:[]),...(adminCan('inspections')?['Inspection companies','Inspections']:[]),...(adminCan('rentals')?['Rentals']:[]),...(adminCan('claims')?['Claims']:[]),...(adminCan('finance')?['Statements','Ledger']:[]),...(user.isRootAdmin?['Admin accounts']:[])]:[];const nav=isCompany&&user.company?.type==='both'?(mode==='renting'?['Home','Marketplace','Requests','Rentals','Wallet']:['Home','My equipment','Requests','Rentals','Wallet']):isCompany?['Home','Marketplace','My equipment','Requests','Rentals','Wallet']:user.role==='inspection_admin'?['Home','Inbox','Inspections','Inspectors','Statements','Wallet']:user.role==='inspector'?['Home','My tasks']:adminNav;
-  return <main className="appShell"><aside className="rail"><a className="brand" href="#home"><span className="brandMark">e</span><span>equiplink</span></a><div className="railNav">{nav.map(item=><button key={item} className={page===item?'active':''} onClick={()=>setPage(item)}><span>{icon(item)}</span><small>{item}</small></button>)}</div><button className="railHelp" onClick={()=>setPage('Help')}>? <small>Guide</small></button></aside>
-    <section className="mainArea"><header className="workspaceTop"><div><span className="eyebrow">EQUIPLINK / {user.role.replace('_',' ').toUpperCase()}</span><h1>{page}</h1></div><div className="topControls"><button className="squareButton notificationButton" onClick={()=>setPage('Notifications')} aria-label={language==='ar'?'الإشعارات':'Notifications'}>♧<i>{data.notifications?.filter(item=>!item.read).length||''}</i></button><button className="quiet languageButton" onClick={()=>setLanguage(language==='en'?'ar':'en')}>{language==='en'?'العربية':'English'}</button><button className="squareButton" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label={language==='ar'?'تغيير المظهر':'Change theme'}>{theme==='dark'?'☼':'☾'}</button>{isCompany&&user.company?.type==='both'&&<button className="secondaryButton modeSwitch" onClick={()=>{setMode(mode==='renting'?'lending':'renting');setPage('Home');}}>{mode==='renting'?'Switch to lending mode':'Switch to renting mode'}</button>}<span className="signedInUser">{user.name}</span><button className="quiet" onClick={logout}>Sign out</button></div></header>
-      {page!=='Wallet'&&actionFeedback&&<div className={`actionFeedback ${actionFeedback.kind}`} style={actionFeedback.style} role={actionFeedback.kind==='error'?'alert':'status'}><span>{actionFeedback.message}</span><button type="button" aria-label="Dismiss message" onClick={()=>setActionFeedback(null)}>×</button></div>}
-      {(notice||error)&&<div className={`message ${error?'error':''}`}>{error||notice}{error&&['Marketplace','My equipment','Requests','Rentals'].includes(page)&&<button type="button" className="messageRetry" onClick={()=>setRefresh(value=>value+1)}>{language==='ar'?'إعادة المحاولة':'Retry'}</button>}<button onClick={()=>{setError('');setNotice('');}}>×</button></div>}
+  return <main className="appShell"><WorkspaceSidebar nav={nav} page={page} setPage={setPage}/>
+    <section className="mainArea"><WorkspaceHeader page={page} user={user} data={data} language={language} setLanguage={setLanguage} theme={theme} setTheme={setTheme} isCompany={isCompany} mode={mode} setMode={setMode} setPage={setPage} logout={logout}/>
+      {page!=='Wallet'&&actionFeedback&&<div className={`actionFeedback ${actionFeedback.kind}`} style={actionFeedback.style} role={actionFeedback.kind==='error'?'alert':'status'}><span>{actionFeedback.message}</span><Button type="button" aria-label="Dismiss message" onClick={()=>setActionFeedback(null)}>×</Button></div>}
+      {(notice||error)&&<div className={`message ${error?'error':''}`}>{error||notice}{error&&['Marketplace','My equipment','Requests','Rentals'].includes(page)&&<Button type="button" className="messageRetry" onClick={()=>setRefresh(value=>value+1)}>{language==='ar'?'إعادة المحاولة':'Retry'}</Button>}<Button onClick={()=>{setError('');setNotice('');}}>×</Button></div>}
       {page==='Home'&&<HomePage user={user} api={api} setPage={setPage} data={data} run={run} mode={mode}/>}
       {page==='Marketplace'&&<Marketplace data={data} api={api} run={run} platform={platform} user={user} language={language} loading={dataLoading} onViewRequest={()=>setPage('Requests')} onDetails={item=>openEquipment(item,'Marketplace')}/>}
       {page==='My equipment'&&<EquipmentPage data={data} api={api} run={run} platform={platform} user={user} language={language} loading={dataLoading} onBrowseMarketplace={()=>{setMode('renting');setPage('Marketplace');}} onDetails={item=>openEquipment(item,'My equipment')}/>}

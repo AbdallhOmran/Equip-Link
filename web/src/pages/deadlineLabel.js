@@ -1,0 +1,1 @@
+export function deadlineLabel(job,now){const deadline=job.status==='pending_acceptance'?job.acceptDueAt:job.type==='return'&&job.status!=='approved'?job.reportDueAt:null;if(!deadline)return '';const remaining=deadline-now;if(remaining<=0)return ' · Late';const hours=Math.ceil(remaining/3600000);return hours<24?` · Due in ${hours} hours`:` · Due in ${Math.ceil(hours/24)} days`;}

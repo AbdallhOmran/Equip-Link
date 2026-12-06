@@ -1,7 +1,10 @@
 # Website source
 
-`App.jsx` contains the demo screens, navigation, and API calls.  
-`i18n.js` translates English text into Egyptian Arabic and turns on right-to-left direction.  
-`components/` contains one shared component per file, and `hooks/` contains reusable React hooks.  
-`styles/` groups the base theme, rental agreement, workspace, wallet, and checkout styles; `styles/index.css` loads them in order.  
-`main.jsx` loads the app and the style entry point.
+- `App.jsx` coordinates authentication, navigation, API requests, and shared application state.
+- `pages/` contains one screen or rental workflow component per file.
+- `components/` contains reusable interface pieces, one component per file. `Button.jsx` is the shared button used across screens; `WorkspaceSidebar.jsx` and `WorkspaceHeader.jsx` hold the app-wide navigation and top controls. `Panel.jsx`, `StatusBadge.jsx`, `MetricCard.jsx`, `QuickCard.jsx`, and `EmptyState.jsx` cover other repeated UI patterns.
+- `hooks/` contains reusable React hooks.
+- `lib/` contains formatting and other shared utility functions.
+- `styles/` contains the global design system and styles grouped by page or feature; `styles/index.css` loads them.
+- `i18n.js` translates English labels to Egyptian Arabic and handles right-to-left layout.
+- `main.jsx` mounts the React application and loads the style entry point.

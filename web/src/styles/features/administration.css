@@ -1,0 +1,3 @@
+/* Administration page styles. */
+.notificationButton{position:relative}.notificationButton i{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 4px;border-radius:10px;background:var(--lime);color:#10140a;font-style:normal;font-size:9px;font-weight:700}
+.companyRow input{max-width:230px;min-height:36px;padding:8px;font-size:10px}.resetButton{margin-top:22px}
