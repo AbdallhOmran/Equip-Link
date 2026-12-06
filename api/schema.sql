@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS equipment_photos (
 );
 CREATE TABLE IF NOT EXISTS rentals (
   id TEXT PRIMARY KEY, equipment_id TEXT NOT NULL REFERENCES equipment(id), owner_company_id TEXT NOT NULL REFERENCES companies(id),
-  renter_company_id TEXT NOT NULL REFERENCES companies(id), status TEXT NOT NULL CHECK (status IN ('requested','negotiating','agreement','payment','handover','active','return','inspection','settlement','completed','rejected','cancelled','expired')),
+  renter_company_id TEXT NOT NULL REFERENCES companies(id), status TEXT NOT NULL CHECK (status IN ('requested','negotiating','agreement','payment','handover','active','early_return_negotiation','return','inspection','settlement','completed','rejected','cancelled','expired')),
   start_date DATE NOT NULL, end_date DATE NOT NULL, days INTEGER NOT NULL, listed_rate BIGINT NOT NULL, agreed_rate BIGINT NOT NULL,
   protection_plan BOOLEAN NOT NULL, turn TEXT CHECK (turn IN ('owner','renter')), request_expires_at TIMESTAMPTZ,
   agreement_due_at TIMESTAMPTZ, payment_due_at TIMESTAMPTZ, claim_window_ends_at TIMESTAMPTZ, handover_code TEXT,

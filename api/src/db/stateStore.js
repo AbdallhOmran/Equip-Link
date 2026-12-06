@@ -25,6 +25,7 @@ export async function initializeDatabase(){
   await query('ALTER TABLE users ADD COLUMN IF NOT EXISTS phone TEXT');
   await query('ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified BOOLEAN NOT NULL DEFAULT true');
   await query('ALTER TABLE companies ADD COLUMN IF NOT EXISTS phone TEXT');
+  await query("ALTER TABLE rentals DROP CONSTRAINT IF EXISTS rentals_status_check; ALTER TABLE rentals ADD CONSTRAINT rentals_status_check CHECK (status IN ('requested','negotiating','agreement','payment','handover','active','early_return_negotiation','return','inspection','settlement','completed','rejected','cancelled','expired'))");
   await query("ALTER TABLE payments DROP CONSTRAINT IF EXISTS payments_kind_check; ALTER TABLE payments ADD CONSTRAINT payments_kind_check CHECK (kind IN ('rental','certification','wallet_topup'))");
   await query('ALTER TABLE payments ADD COLUMN IF NOT EXISTS provider_order_id TEXT, ADD COLUMN IF NOT EXISTS provider_transaction_id TEXT, ADD COLUMN IF NOT EXISTS provider_intention_id TEXT');
   await query('CREATE UNIQUE INDEX IF NOT EXISTS payments_provider_transaction_uq ON payments(provider_transaction_id) WHERE provider_transaction_id IS NOT NULL');
