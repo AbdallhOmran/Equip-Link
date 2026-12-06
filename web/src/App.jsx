@@ -70,7 +70,7 @@ export default function App(){
       {page==='Marketplace'&&<Marketplace data={data} api={api} run={run} platform={platform} user={user} language={language} loading={dataLoading} onViewRequest={()=>setPage('Requests')} onDetails={item=>openEquipment(item,'Marketplace')}/>}
       {page==='My equipment'&&<EquipmentPage data={data} api={api} run={run} platform={platform} user={user} language={language} loading={dataLoading} onBrowseMarketplace={()=>{setMode('renting');setPage('Marketplace');}} onDetails={item=>openEquipment(item,'My equipment')}/>}
       {page==='Equipment details'&&<EquipmentDetails item={data.equipment?.id===selectedEquipment?.id?data.equipment:selectedEquipment} rentals={data.rentals||[]} onBack={()=>setPage(equipmentOrigin)} onViewRequest={()=>setPage('Requests')} api={api} run={run} user={user} platform={platform} language={language}/>}
-      {(page==='Requests'||page==='Rentals'||page==='Workspace')&&<RentalsPage data={data} api={api} run={run} user={user} platform={platform} language={language} loading={dataLoading}/>}
+      {(page==='Requests'||page==='Rentals'||page==='Workspace')&&<RentalsPage data={data} api={api} run={run} user={user} view={page} platform={platform} language={language} loading={dataLoading}/>}
       {['Inbox','Inspections','My tasks'].includes(page)&&<InspectionPage data={data} api={api} run={run} user={user} page={page}/>}
       {page==='Companies'&&<CompaniesPage data={data} api={api} run={run}/>}
       {page==='Admin accounts'&&user.isRootAdmin&&<AdminAccountsPage data={data} api={api} run={run}/>}

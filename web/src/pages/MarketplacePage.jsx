@@ -4,7 +4,7 @@ import { Empty } from '../components/EmptyState.jsx';
 import { Status } from '../components/StatusBadge.jsx';
 import { BookingDialog, rentalStatusText } from './RentalPages.jsx';
 
-export function Marketplace({data,api,run,platform,user,language,onViewRequest,onDetails}){
+export function Marketplace({data,api,run,platform,user,language,loading=false,onViewRequest,onDetails}){
   const [selected,setSelected]=useState(null);
   const [search,setSearch]=useState('');
   const [category,setCategory]=useState('');
