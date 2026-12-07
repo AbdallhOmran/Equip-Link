@@ -57,7 +57,7 @@ Use the account switcher in the top bar. Keep the API terminal open during the c
 
 8. As the renter, press **Book** on the excavator. Choose a start date three days from today and an end date sixteen days from today, then send the request.
    **You should see:** a 14-day request. The quote should show rent EGP 43,400, service fee EGP 1,736, renter inspection share EGP 690, due now EGP 45,826, and a separate EGP 6,200 deposit.
-   **Behind the screen:** `POST /api/rentals` stores the request, first offer, date range, exposure check, and locked quote.
+   **Behind the screen:** `POST /api/rentals` stores the request, first offer, date range, and locked quote.
 
 9. Switch to the owner and open **Requests**. Enter `3100` as the daily counter offer, then press **Counter offer**. Switch to the renter and press **Accept**.
    **You should see:** the rental move to Agreement.

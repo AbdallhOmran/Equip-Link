@@ -17,9 +17,6 @@ export function createRentalController(context) {
     if(String(req.body.startDate)<cairoDate(Date.now()+config.minimumLeadTimeMs))return fail(res,400,'Start date must be at least 72 hours (3 days) from now.');
     const taken=store.rentals.some(r=>r.equipmentId===equipment.id&&['payment','handover','active','return','inspection','settlement'].includes(r.status)&&start<=new Date(r.endDate).getTime()&&end>=new Date(r.startDate).getTime());
     if(taken)return fail(res,409,'Those dates are already reserved.');
-    let exposure=equipment.declaredValue;
-    for(const current of store.rentals)if(current.renterCompanyId===company.id&&['payment','handover','active','return','inspection','settlement'].includes(current.status)){const held=store.equipment.find(item=>item.id===current.equipmentId);exposure+=held?.declaredValue||0;}
-    if(exposure>company.exposureLimit)return fail(res,400,'This rental is above your company limit.');
     const days=Math.floor((end-start)/config.dayMs)+1;
     const pricingUnit=['day','month','year'].includes(req.body.pricingUnit)?req.body.pricingUnit:'day';
     const listedPrice=calculateRentalPrice({dailyRate:equipment.dailyRate,days,pricingUnit,monthlyDiscountBps:equipment.monthlyDiscountBps||0,yearlyDiscountBps:equipment.yearlyDiscountBps||0});

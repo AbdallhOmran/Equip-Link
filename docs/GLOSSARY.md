@@ -16,7 +16,6 @@
 - **Deposit:** refundable money held while the renter has the equipment.
 - **Double-entry ledger:** a money record where every movement has equal debit and credit amounts.
 - **Escrow:** money held temporarily until the rental reaches the right step.
-- **Exposure limit:** the total declared equipment value a renter company is allowed to have in active rentals.
 - **Finding:** a condition or damage detail written in an inspection report.
 - **Holdback:** a small part of the inspection company's payment held until a release date.
 - **Inspection company:** the separate business that accepts and performs equipment inspections.
@@ -60,7 +59,6 @@
 - **Deposit / التأمين:** مبلغ بيرجع للمستأجر بعد فترة التأجير.
 - **Double-entry ledger / دفتر مزدوج:** تسجيل للفلوس كل حركة فيه لها مدين ودائن بنفس القيمة.
 - **Escrow / مبلغ محجوز:** فلوس متخزنة مؤقتًا لحد ما التأجير يوصل للخطوة المناسبة.
-- **Exposure limit / حد التعرض:** أكبر قيمة معدات مسموح للمستأجر يكون مسؤول عنها في تأجيرات شغالة.
 - **Finding / ملاحظة الفحص:** وصف لحالة أو تلف المفتش يكتبه في التقرير.
 - **Holdback / مبلغ محجوز:** جزء صغير من مستحقات شركة الفحص بيتحجز لحد موعد تحريره.
 - **Inspection company / شركة الفحص:** شركة مستقلة بتستقبل طلبات فحص المعدات وبتنفذها.

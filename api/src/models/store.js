@@ -4,10 +4,10 @@ import { config } from '../config.js';
 
 export function createStore({seedDemo=process.env.NODE_ENV!=='production'&&String(process.env.SEED_DEMO_DATA||'true').toLowerCase()!=='false'}={}) {
   const companies = seedDemo ? [
-    { id:'co-renter', name:'Delta Build Co.', type:'renter', status:'approved', exposureLimit:config.demoRenterExposurePiasters },
-    { id:'co-owner', name:'Nile Heavy Equipment', type:'owner', status:'approved', exposureLimit:config.defaultExposurePiasters },
-    { id:'co-both', name:'Pharos Medical Supply', type:'both', status:'approved', exposureLimit:config.defaultExposurePiasters },
-    { id:'co-pending', name:'New Horizon Works', type:'owner', status:'pending', exposureLimit:config.defaultExposurePiasters }
+    { id:'co-renter', name:'Delta Build Co.', type:'renter', status:'approved' },
+    { id:'co-owner', name:'Nile Heavy Equipment', type:'owner', status:'approved' },
+    { id:'co-both', name:'Pharos Medical Supply', type:'both', status:'approved' },
+    { id:'co-pending', name:'New Horizon Works', type:'owner', status:'pending' }
   ] : [];
   const users = seedDemo ? [
     { id:'u-renter', name:'Mona Adel', email:'renter@demo.com', password:'demo1234', role:'company', companyId:'co-renter' },

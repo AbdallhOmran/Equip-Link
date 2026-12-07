@@ -48,8 +48,6 @@ export const config={
   baselineReminder7Ms:7*dayMs,
   holdbackReleaseMs:60*dayMs,
 
-  defaultExposurePiasters:30000000, // EGP 300,000 per company.
-  demoRenterExposurePiasters:500000000, // EGP 5,000,000 for the seeded renter.
   certificationPricePiasters:200000, // Placeholder price: EGP 2,000.
   returnPricePiasters:120000, // Placeholder price: EGP 1,200.
   liabilityBands:[

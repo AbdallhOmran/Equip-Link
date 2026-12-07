@@ -163,6 +163,7 @@ async function loadNormalized(client){
   const payloadResult=await client.query(`${payloadQuery} ORDER BY table_name,position,id`);
   for(const row of payloadResult.rows){
     const payload=row.table_name==='rental_events'?{...row.payload,id:row.id}:row.payload;
+    if(row.table_name==='companies'&&payload)delete payload.exposureLimit;
     rows[row.table_name].push(payload);
   }
   const meta=await client.query('SELECT offset_ms,next_id FROM equiplink_store_meta WHERE id=$1',[stateId]);
@@ -175,7 +176,8 @@ async function loadNormalized(client){
 async function saveNormalized(client,current,baseline=null){
   const maps=[
     ['inspection_companies','inspectionCompanies',current.inspectionCompanies||[],x=>[x.id,x.name,x.city||'Cairo',x.certificationPrice,x.returnPrice,x.isActive!==false]],
-    ['companies','companies',current.companies||[],x=>[x.id,x.name,x.type,x.status,x.tier||'verified',x.city||'Cairo',x.exposureLimit||0,x.rejectionReason||null,x.phone||null]],
+    // Keep the legacy database column populated for existing schemas; rental requests no longer use an exposure limit.
+    ['companies','companies',current.companies||[],x=>[x.id,x.name,x.type,x.status,x.tier||'verified',x.city||'Cairo',0,x.rejectionReason||null,x.phone||null]],
     ['users','users',current.users||[],x=>[x.id,x.name,x.email,x.passwordHash,x.role,x.companyId||null,x.inspectionCompanyId||null,x.isActive!==false,x.phone||null,x.emailVerified!==false]],
     ['auth_tokens','authTokens',current.authTokens||[],x=>[x.id,x.userId,x.tokenHash,x.kind,dateValue(x.expiresAt),dateValue(x.consumedAt),dateValue(x.createdAt)]],
     ['equipment','equipment',current.equipment||[],x=>[x.id,x.ownerCompanyId,x.name,x.category||'construction',x.city||'Cairo',Number(x.year)||2024,Number(x.hours)||0,x.serialNumber,x.description||'',x.declaredValue||0,x.dailyRate||0,x.listingStatus,x.unitStatus,x.baselineValidUntil?new Date(x.baselineValidUntil):null,x.lastBaselineJobId||null]],
